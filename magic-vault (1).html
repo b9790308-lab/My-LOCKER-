@@ -1,0 +1,55 @@
+
+!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <title>Magic Vault</title>
+    <meta name="description" content="Magic Vault — built on Replit. Update this description to reflect the app." />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:title" content="Magic Vault" />
+    <meta property="og:description" content="Magic Vault — built on Replit. Update this description to reflect the app." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Magic Vault" />
+    <meta name="twitter:description" content="Magic Vault — built on Replit. Update this description to reflect the app." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Start.io (StartApp) WebView/APK Interstitial SDK -->
+    <script>var startapp_d = "204869829";</script>
+    <script src="https://sdk.startapp.com/web/startapp_sdk.js"></script>
+    <script>
+      window.addEventListener('load', function () {
+        function tryInit(attempt) {
+          if (window.startapp) {
+            // Live mode — real ads, real revenue (App ID: 204869829)
+            if (typeof startapp.setAppId    === 'function') startapp.setAppId('204869829');
+            if (typeof startapp.onReady     === 'function') startapp.onReady(preloadAd);
+            else preloadAd();
+          } else if (window.startIO) {
+            if (typeof startIO.init === 'function') startIO.init({ appId: '204869829', testMode: true });
+            preloadAd();
+          } else if (attempt < 20) {
+            setTimeout(function () { tryInit(attempt + 1); }, 300);
+          }
+        }
+        function preloadAd() {
+          try {
+            var api = window.startapp || window.startIO;
+            if (!api) return;
+            if      (typeof api.preloadInterstitial === 'function') api.preloadInterstitial();
+            else if (typeof api.loadInterstitial    === 'function') api.loadInterstitial();
+            else if (typeof api.loadAd              === 'function') api.loadAd();
+          } catch (e) {}
+        }
+        tryInit(0);
+      });
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
